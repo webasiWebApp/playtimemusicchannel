@@ -2,20 +2,28 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ContentItem {
+  id?: string;
   thumbnail: string;
   title: string;
   subtitle?: string;
   badge?: string;
   isLive?: boolean;
+  videoUrl?: string;
+  artist?: string;
+  views?: string;
+  timeAgo?: string;
+  category?: string;
 }
 
 interface ContentRowProps {
   title: string;
   viewAllLabel?: string;
   items: ContentItem[];
+  onItemClick?: (item: ContentItem) => void;
+  onViewAllClick?: () => void;
 }
 
-const ContentRow = ({ title, viewAllLabel = "ALL " + title.toUpperCase(), items }: ContentRowProps) => {
+const ContentRow = ({ title, viewAllLabel = "ALL " + title.toUpperCase(), items, onItemClick, onViewAllClick }: ContentRowProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -38,7 +46,10 @@ const ContentRow = ({ title, viewAllLabel = "ALL " + title.toUpperCase(), items 
       {/* Header */}
       <div className="flex items-center justify-between px-6 lg:px-10 mb-4">
         <h2 className="font-display text-foreground text-lg sm:text-xl font-bold">{title}</h2>
-        <button className="text-primary hover:text-accent text-sm font-body font-bold tracking-wide transition-colors">
+        <button 
+          onClick={onViewAllClick}
+          className="text-primary hover:text-accent text-sm font-body font-bold tracking-wide transition-colors"
+        >
           {viewAllLabel}
         </button>
       </div>
@@ -70,6 +81,7 @@ const ContentRow = ({ title, viewAllLabel = "ALL " + title.toUpperCase(), items 
           {items.map((item, i) => (
             <div
               key={i}
+              onClick={() => onItemClick?.(item)}
               className="flex-shrink-0 cursor-pointer group/card w-[160px] sm:w-[180px]"
             >
               <div className="relative overflow-hidden aspect-[2/3] bg-card">
