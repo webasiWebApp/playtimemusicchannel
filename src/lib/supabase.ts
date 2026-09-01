@@ -461,6 +461,36 @@ export const videoService = {
   },
 
   /**
+   * Update the video_url of an existing video record.
+   * Used by the HLS upload script after transcoding to point the record
+   * at the new master.m3u8 playlist URL.
+   *
+   * @param id      - UUID of the video row in the `videos` table
+   * @param newUrl  - Public URL of the HLS master playlist (master.m3u8)
+   */
+  async updateVideoUrl(id: string, newUrl: string): Promise<boolean> {
+    if (supabase) {
+      const { error } = await supabase
+        .from("videos")
+        .update({ video_url: newUrl })
+        .eq("id", id);
+
+      if (error) {
+        console.error("Error updating video_url in Supabase:", error);
+        return false;
+      }
+      return true;
+    } else {
+      // Local fallback mode — update in localStorage
+      const updated = localVideos.map((v) =>
+        v.id === id ? { ...v, videoUrl: newUrl } : v
+      );
+      saveLocalStore(updated);
+      return true;
+    }
+  },
+
+  /**
    * Delete a video by ID
    */
   async deleteVideo(id: string): Promise<boolean> {

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import VideoCard from "@/components/VideoCard";
 import { Search, SlidersHorizontal, ArrowLeft, Play, X, Info, Sparkles, TrendingUp } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import VideoPlayer from "@/components/VideoPlayer";
 
 const CategoryPage = () => {
   const { category = "Series" } = useParams<{ category: string }>();
@@ -262,11 +263,10 @@ const CategoryPage = () => {
 
               {/* Video Player Frame */}
               <div className="aspect-video w-full bg-black relative">
-                <video
+                <VideoPlayer
                   src={selectedVideo.videoUrl}
-                  controls
+                  poster={selectedVideo.thumbnail}
                   autoPlay
-                  className="w-full h-full object-contain"
                 />
               </div>
 

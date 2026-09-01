@@ -8,6 +8,7 @@ import FeatureBanner from "@/components/FeatureBanner";
 import Footer from "@/components/Footer";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { X } from "lucide-react";
+import VideoPlayer from "@/components/VideoPlayer";
 
 import thumb4 from "@/assets/thumb-4.jpg";
 import thumb6 from "@/assets/thumb-6.jpg";
@@ -113,11 +114,10 @@ const Index = () => {
 
               {/* Video Player Frame */}
               <div className="aspect-video w-full bg-black relative">
-                <video
+                <VideoPlayer
                   src={selectedVideo.videoUrl}
-                  controls
+                  poster={selectedVideo.thumbnail}
                   autoPlay
-                  className="w-full h-full object-contain"
                 />
               </div>
 
