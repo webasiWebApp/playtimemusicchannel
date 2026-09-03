@@ -5,7 +5,7 @@ import TopNav from "@/components/TopNav";
 import Footer from "@/components/Footer";
 import VideoCard from "@/components/VideoCard";
 import { Search, SlidersHorizontal, ArrowLeft, Play, X, Info, Sparkles, TrendingUp } from "lucide-react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import VideoPlayer from "@/components/VideoPlayer";
 
 const CategoryPage = () => {
@@ -251,6 +251,12 @@ const CategoryPage = () => {
       {/* Custom Reusable Video Player Dialog */}
       <Dialog open={!!selectedVideo} onOpenChange={(open) => !open && setSelectedVideo(null)}>
         <DialogContent className="max-w-4xl bg-black border-border p-0 overflow-hidden shadow-2xl rounded-2xl">
+          <DialogHeader className="sr-only">
+            <DialogTitle>{selectedVideo?.title || "Video Player"}</DialogTitle>
+            <DialogDescription>
+              {selectedVideo ? `${selectedVideo.title} by ${selectedVideo.artist} - ${selectedVideo.category}` : "Video playback dialog"}
+            </DialogDescription>
+          </DialogHeader>
           {selectedVideo && (
             <div className="relative">
               {/* Close Button overlay */}
