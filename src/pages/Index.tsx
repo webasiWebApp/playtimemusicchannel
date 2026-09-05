@@ -123,6 +123,7 @@ const Index = () => {
                 <VideoPlayer
                   src={selectedVideo.videoUrl}
                   poster={selectedVideo.thumbnail}
+                  title={selectedVideo.title}
                   autoPlay
                 />
               </div>

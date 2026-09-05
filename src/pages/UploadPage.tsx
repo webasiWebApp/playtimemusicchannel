@@ -23,7 +23,9 @@ const UploadPage = () => {
           <div className="space-y-6">
             <div className="bg-white dark:bg-zinc-900 shadow rounded-lg p-6">
               <h2 className="text-xl font-bold mb-4 dark:text-white">Preview</h2>
-              <VideoPlayer src={readyVideo.url} autoPlay={true} isHls={true} />
+              <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
+                <VideoPlayer src={readyVideo.url} autoPlay={true} isHls={true} />
+              </div>
             </div>
             <div className="text-center">
               <button

@@ -59,7 +59,7 @@ const defaultVideos: Video[] = [
     duration: "45:12",
     timeAgo: "3 days ago",
     thumbnail: thumb1,
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    videoUrl: "https://stream.mux.com/EcHgOK9coz5K4rjSwOkoE7Y7O01201YMIC200RI6lNxnhs.m3u8",
   },
   {
     id: "s2",

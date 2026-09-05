@@ -316,10 +316,10 @@ const AdminDashboard = () => {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label htmlFor="videoUrl" className="text-xs font-bold text-muted-foreground uppercase">Video MP4 URL (Optional)</Label>
+                        <Label htmlFor="videoUrl" className="text-xs font-bold text-muted-foreground uppercase">Video URL or Mux Playback ID (Optional)</Label>
                         <Input
                           id="videoUrl"
-                          placeholder="Leave blank for test video or paste URL"
+                          placeholder="Mux Playback ID, HLS .m3u8, or MP4 URL"
                           value={videoUrl}
                           onChange={(e) => setVideoUrl(e.target.value)}
                           disabled={isUploading}
