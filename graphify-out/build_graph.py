@@ -6,6 +6,8 @@ from graphify.report import generate
 from graphify.export import to_json
 from pathlib import Path
 
+import utils.transport
+import utils.session
 extraction = json.loads(Path('graphify-out/.graphify_extract.json').read_text(encoding="utf-8"))
 detection  = json.loads(Path('graphify-out/.graphify_detect.json').read_text(encoding="utf-8"))
 
